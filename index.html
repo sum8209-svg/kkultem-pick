@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<title>꿀템탐정 · 영상 속 꿀템 쿠팡 바로가기</title>
+<style>
+:root{
+  --bg:#0b1020;--card:#141c30;--card2:#1a243d;--line:#263354;
+  --text:#f3f6fc;--sub:#9aa8c7;--gold:#fbbf24;--red:#ef4444;--blue:#38bdf8;--cp:#e52528;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.45;padding-bottom:44px}
+.wrap{max-width:720px;margin:0 auto;padding:16px 14px}
+.hero{background:linear-gradient(145deg,#1d2b4d,#111827);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;margin-bottom:12px}
+.hero h1{margin:0;font-size:21px;font-weight:900;letter-spacing:-.4px;display:flex;align-items:center;gap:8px}
+.hero p{margin:6px 0 0;color:var(--sub);font-size:13.5px}
+.notice{background:rgba(251,191,36,.10);border:1px solid rgba(251,191,36,.32);color:#fde68a;border-radius:11px;padding:9px 12px;font-size:12px;margin-bottom:12px}
+.searchbar{display:flex;gap:8px;margin-bottom:10px}
+.searchbar input{flex:1;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;outline:none}
+.searchbar input:focus{border-color:var(--gold)}
+.cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{border:1px solid var(--line);background:var(--card);color:var(--sub);font:inherit;font-size:13px;font-weight:700;padding:7px 13px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.cat.on{background:var(--gold);color:#111827;border-color:var(--gold)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px;margin-bottom:11px;transition:transform .12s,border-color .15s}
+.item.spot{border:2px solid var(--gold);background:linear-gradient(155deg,#212c4b,#141c30);box-shadow:0 0 22px rgba(251,191,36,.22)}
+.toprow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.epnum{display:inline-flex;align-items:center;gap:5px;background:rgba(56,189,248,.16);color:#7dd3fc;font-weight:900;font-size:12.5px;padding:3px 9px;border-radius:8px}
+.spot .epnum{background:var(--gold);color:#111827}
+.badge{font-size:12px;font-weight:700;color:#fcd34d;background:rgba(251,191,36,.12);padding:3px 8px;border-radius:8px}
+.title{font-size:17px;font-weight:800;margin:2px 0 4px}
+.desc{font-size:13.5px;color:var(--sub);margin:0 0 12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.buybtn{flex:1;min-width:190px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;font-weight:900;font-size:15px;padding:12px 16px;border-radius:12px;text-decoration:none;border:0;cursor:pointer}
+.buybtn:hover{filter:brightness(1.08)}
+.subbtn{display:inline-flex;align-items:center;justify-content:center;background:var(--card2);color:var(--text);border:1px solid var(--line);font-weight:700;font-size:13px;padding:11px 12px;border-radius:12px;text-decoration:none;cursor:pointer}
+.empty{text-align:center;color:var(--sub);padding:32px 12px}
+footer{margin-top:24px;color:var(--sub);font-size:12px;text-align:center;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>🔎 꿀템탐정 · 영상 속 꿀템 모음</h1>
+    <p>쇼츠 영상 번호나 상품명을 검색하면 <b>쿠팡 최저가 페이지</b>로 바로 넘어갑니다.</p>
+  </div>
+  <div class="notice">
+    📢 이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. (구매자 추가 비용 0원)
+  </div>
+  <div class="searchbar">
+    <input id="q" type="search" placeholder="번호(예: 12) 또는 상품명 검색 (예: 해동판, 마늘)...">
+  </div>
+  <div class="cats" id="cats"></div>
+  <div id="list"></div>
+  <footer>
+    <p>꿀템탐정 공식 상품 안내 페이지 · 링크 오류 시 상품명으로 검색해 주세요.</p>
+    <p>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </footer>
+</div>
+<script id="items-seed" type="application/json">[{"ep":"16","title":"정비사 비추 자동차용품 3가지 대안 꿀템","category":"자동차","badge":"🚗 차량 필수","summary":"정비사가 말리는 3가지 대신 차 망가뜨리지 않는 안전 실속 대체템 모음","price_hint":"1만원대~","coupang_url":"https://www.coupang.com/np/search?q=%EC%9E%90%EB%8F%99%EC%B0%A8+%EC%8B%A4%EB%82%B4+%EA%BF%80%ED%85%9C+%EA%B1%B0%EC%B9%98%EB%8C%80","is_partners_link":false,"youtube_url":""},{"ep":"15","title":"겨울 경량 패딩 가성비 비교템","category":"패션","badge":"🧥 겨울 인기","summary":"가볍고 따뜻한 데일리 경량 패딩·발열 이너 가성비 비교 추천","price_hint":"3만원대~","coupang_url":"https://www.coupang.com/np/search?q=%EA%B2%BD%EB%9F%89%ED%8C%A8%EB%94%A9+%EA%B5%AC%EC%8A%A4%EB%8B%A4%EC%9A%B4","is_partners_link":false,"youtube_url":""},{"ep":"14","title":"5천원대 돈값하는 자취·살림 꿀템 TOP4","category":"생활·수납","badge":"🔥 가성비 TOP","summary":"실제로 써보고 재구매율 높은 5천원대 생활·수납 살림 꿀템 4종","price_hint":"5천원대","coupang_url":"https://www.coupang.com/np/search?q=%EC%9E%90%EC%B7%A8+%EC%82%B4%EB%A6%BC+%EC%A0%95%EB%A6%AC%ED%85%9C+%EA%BF%80%ED%85%9C","is_partners_link":false,"youtube_url":""},{"ep":"13","title":"대파 2주 싱싱 보관통 3종 비교","category":"주방","badge":"🥬 냉장고 필수","summary":"물기 빼주고 무르지 않게 대파·야채 2주 보관하는 채반 밀폐용기","price_hint":"7천원대~","coupang_url":"https://www.coupang.com/np/search?q=%EB%8C%80%ED%8C%8C+%EB%B3%B4%EA%B4%80%ED%86%B5+%EC%B1%84%EB%B0%98+%EB%B0%80%ED%8F%90%EC%9A%A9%EA%B8%B0","is_partners_link":false,"youtube_url":""},{"ep":"12","title":"전기 없이 10분 급속 해동판","category":"주방","badge":"🥩 주방 BEST","summary":"전자레인지 없이 육즙 살리며 꽝꽝 언 고기·생선 빠르게 녹이는 알루미늄 급속 해동 트레이","price_hint":"1만원대","coupang_url":"https://www.coupang.com/np/search?q=%EA%B8%89%EC%86%8D+%ED%95%B4%EB%8F%99%ED%8C%90+%ED%8A%B8%EB%A0%88%EC%9D%B4","is_partners_link":false,"youtube_url":""},{"ep":"11","title":"3초 원터치 자동 병따개","category":"주방","badge":"🍺 3초 컷","summary":"힘 안 들이고 꾹 누르면 3초 만에 톡 열리는 자석식 자동 병따개","price_hint":"8천원대","coupang_url":"https://www.coupang.com/np/search?q=%EC%9E%90%EB%8F%99+%EB%B3%91%EB%94%B0%EA%B0%9C+%EC%9B%90%ED%84%B0%EC%B9%98","is_partners_link":false,"youtube_url":""},{"ep":"10","title":"3초 무선 미니 마늘 다지기","category":"주방","badge":"🧄 요리 필수","summary":"손에 마늘 냄새 안 배고 버튼 한 번에 곱게 다져주는 무선 미니 초퍼","price_hint":"1만원대","coupang_url":"https://www.coupang.com/np/search?q=%EB%AC%B4%EC%84%A0+%EB%AF%B8%EB%8B%88+%EB%A7%88%EB%8A%98+%EB%8B%A4%EC%A7%80%EA%B8%B0","is_partners_link":false,"youtube_url":""},{"ep":"09","title":"5초 자동 전동 감자·과일 필러","category":"주방","badge":"🍎 5초 껍질","summary":"과일·감자 꽂고 버튼만 누르면 5초 만에 얇게 깎이는 전동 필러","price_hint":"1만원대","coupang_url":"https://www.coupang.com/np/search?q=%EC%A0%84%EB%8F%99+%EC%9E%90%EB%8F%99+%EA%B3%BC%EC%9D%BC+%ED%95%84%EB%9F%AC","is_partners_link":false,"youtube_url":""},{"ep":"08","title":"10초 급속 슬러시 메이커 컵","category":"주방","badge":"🧊 홈카페","summary":"얼려둔 컵에 음료 붓고 주무르면 10초 만에 시원한 슬러시 완성","price_hint":"9천원대","coupang_url":"https://www.coupang.com/np/search?q=%EC%8A%AC%EB%9F%AC%EC%8B%9C+%EB%A9%94%EC%9D%B4%EC%BB%A4+%EC%BB%B5","is_partners_link":false,"youtube_url":""}]</script>
+<script>
+(function(){
+"use strict";
+var ITEMS=[];
+try{ITEMS=JSON.parse(document.getElementById("items-seed").textContent)||[];}catch(e){}
+var curCat="전체";
+var spotEp="";
+
+function readTargetEp(){
+  var m=(location.hash||"").match(/ep(\d+)/i);
+  if(m) return m[1].padStart(2,"0");
+  var sp=new URLSearchParams(location.search).get("ep");
+  if(sp) return String(sp).replace(/\D/g,"").padStart(2,"0");
+  return "";
+}
+function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+
+function renderCats(){
+  var cats=["전체"];
+  ITEMS.forEach(function(it){if(it.category&&cats.indexOf(it.category)<0)cats.push(it.category);});
+  document.getElementById("cats").innerHTML=cats.map(function(c){
+    return '<button class="cat'+(c===curCat?' on':'')+'" data-c="'+esc(c)+'">'+esc(c)+'</button>';
+  }).join("");
+}
+
+function renderList(){
+  var q=(document.getElementById("q").value||"").trim().toLowerCase();
+  var list=ITEMS.filter(function(it){
+    if(curCat!=="전체"&&it.category!==curCat) return false;
+    if(!q) return true;
+    var hay=(it.ep+" "+it.title+" "+(it.summary||"")+" "+(it.category||"")).toLowerCase();
+    return hay.indexOf(q)>=0;
+  });
+  if(spotEp){
+    list.sort(function(a,b){
+      var sa=(String(a.ep).padStart(2,"0")===spotEp)?1:0;
+      var sb=(String(b.ep).padStart(2,"0")===spotEp)?1:0;
+      if(sa!==sb) return sb-sa;
+      return Number(b.ep)-Number(a.ep);
+    });
+  }
+  var box=document.getElementById("list");
+  if(!list.length){box.innerHTML='<div class="empty">일치하는 꿀템이 없습니다. 다른 검색어로 찾아보세요!</div>';return;}
+  box.innerHTML=list.map(function(it){
+    var ep2=String(it.ep).padStart(2,"0");
+    var isSpot=(spotEp&&ep2===spotEp);
+    var shareUrl=location.origin+location.pathname+"#ep"+ep2;
+    return '<article class="item'+(isSpot?' spot':'')+'" id="ep'+ep2+'">'+
+      '<div class="toprow">'+
+        '<span class="epnum">'+(isSpot?'⭐ 지금 보신 영상 · ':'')+'#'+ep2+'번 꿀템</span>'+
+        '<span class="badge">'+esc(it.badge||it.category||"꿀템")+(it.price_hint?' · '+esc(it.price_hint):'')+'</span>'+
+      '</div>'+
+      '<div class="title">'+esc(it.title)+'</div>'+
+      '<p class="desc">'+esc(it.summary||"")+'</p>'+
+      '<div class="actions">'+
+        '<a class="buybtn" href="'+esc(it.coupang_url)+'" target="_blank" rel="noopener noreferrer sponsored">🛒 쿠팡에서 최저가 바로 보기 →</a>'+
+        '<button type="button" class="subbtn" data-copy="'+esc(shareUrl)+'">🔗 링크복사</button>'+
+      '</div>'+
+    '</article>';
+  }).join("");
+}
+
+document.getElementById("cats").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  curCat=b.dataset.c;renderCats();renderList();
+});
+document.getElementById("q").addEventListener("input",renderList);
+document.getElementById("list").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-copy]");if(!b)return;
+  var u=b.dataset.copy;
+  if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){b.textContent="✅ 복사됨!";setTimeout(function(){b.textContent="🔗 링크복사";},1500);});}
+});
+window.addEventListener("hashchange",function(){spotEp=readTargetEp();renderList();});
+
+spotEp=readTargetEp();
+renderCats();
+renderList();
+})();
+</script>
+</body>
+</html>
